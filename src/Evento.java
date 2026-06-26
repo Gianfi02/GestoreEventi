@@ -38,6 +38,27 @@ public class Evento{
         return "EVT" + data_stringa + (int)(Math.random() * (999-100)+100);
     }
 
+    private String formattaEvento(){
+        nome = nome.trim();
+        nome = nome.toLowerCase();
+        boolean check = false;
+        StringBuilder s = new StringBuilder(nome);
+        for (int i=0; i<s.length(); i++){
+            if((s.charAt(i) == ' ')){
+                check = true;
+            } else if (check  || i == 0){
+                s.setCharAt(i, Character.toUpperCase(s.charAt(i)));
+                check = false;
+            }
+        }
+        //TRONCHIAMO IL NOME A 50, AGGIUNGIAMO ... E CONVERTIAMO IN STRINGA PER IL RETURN
+        if (s.length() > 50){
+            s.setLength(50);
+            s.append("...");
+        }
+        nome = s.toString();
 
+        return nome;
+    }
 
 }
