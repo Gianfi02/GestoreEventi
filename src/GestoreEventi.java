@@ -5,10 +5,14 @@ public class GestoreEventi {
     private Evento[] array_eventi = new Evento[100];
     static  int arr_counter = 0;
 
-
     public void aggiungiEvento(Evento e){
         array_eventi[arr_counter] = e;
         arr_counter++;
+    }
+
+    //getter per array
+    public Evento[] getArrayEventi(){
+        return array_eventi;
     }
 
     //Metodo per la ricerca sulla data, ritorna un array di eventi
@@ -35,6 +39,16 @@ public class GestoreEventi {
             }
         }
         return arr_ric_tipo;
+    }
+    //metoto per stampare tutto
+    public void getAllInfo(Evento[] array){
+        for(int i=0; i<arr_counter; i++){
+            System.out.println(array_eventi[i].getCodice());
+            System.out.println(array_eventi[i].getTipo());
+            System.out.println(array_eventi[i].getData());
+            System.out.println(array_eventi[i].formattaEvento());
+            System.out.println(array_eventi[i].getNome());
+        }
     }
 
 

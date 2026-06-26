@@ -12,7 +12,7 @@ public class Evento{
 
 
     //COSTRUTTORE
-    public Evento(String nome, LocalDate data) throws RuntimeException{
+    public Evento(String nome, LocalDate data, TipoEvento tipo) throws RuntimeException{
         //CONTROLLO EXCEPTION SU NOME
         if(nome == null || nome.isEmpty()){
             throw new IllegalArgumentException("Inserire un nome valido");
@@ -26,19 +26,19 @@ public class Evento{
         }else{
             this.data = data;
         }
-
+        this.tipo = tipo;
         this.codice = generaCodice();
     }
     //METODO PER GENERARE IL CODI
     private String generaCodice(){
         //FORMATTIAMO E CONVERTIAMO IN STRINGA LA DATA
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
         String data_stringa = data.format(formatter);
 
-        return "EVT" + data_stringa + (int)(Math.random() * (999-100)+100);
+        return "EVT" + "-" + data_stringa + "-" + (int)(Math.random() * (999-100)+100);
     }
 
-    private String formattaEvento(){
+    public String formattaEvento(){
         nome = nome.trim();
         nome = nome.toLowerCase();
         boolean check = false;
@@ -70,4 +70,11 @@ public class Evento{
         return tipo;
     }
 
+    //test
+    public String getCodice(){
+        return codice;
+    }
+    public String getNome(){
+        return nome;
+    }
 }
