@@ -61,4 +61,13 @@ public class Evento{
         return nome;
     }
 
+    //Creiamo un getter per la data (da usare nella ricerca per data)
+    public LocalDate getData(){
+        return data;
+    }
+    //Creiamo un getter per il tipo (da usare nella ricerca)
+    public TipoEvento getTipo(){
+        return tipo;
+    }
+
 }
